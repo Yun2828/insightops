@@ -3,3 +3,7 @@
 __pycache__/
 *.pyc
 runs/*.json
+repos/**/runs/*.json
+repos/**/traces/*.json
+repos/**/reports/*.json
+repos/**/benchmarks/*.json

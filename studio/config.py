@@ -7,6 +7,24 @@ from dataclasses import dataclass
 import os
 
 
+def load_dotenv(path='.env'):
+    """Load simple KEY=VALUE settings without adding a dependency."""
+    if not os.path.exists(path):
+        return
+    with open(path, encoding='utf-8') as handle:
+        for raw in handle:
+            line = raw.strip()
+            if not line or line.startswith('#') or '=' not in line:
+                continue
+            key, value = line.split('=', 1)
+            key, value = key.strip(), value.strip().strip('"').strip("'")
+            if key:
+                os.environ.setdefault(key, value)
+
+
+load_dotenv()
+
+
 @dataclass(frozen=True)
 class Settings:
     anthropic_model: str = "claude-haiku-5-5"

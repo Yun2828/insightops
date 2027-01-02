@@ -1,6 +1,9 @@
 """Claude tool loop and an offline scripted demonstration adapter."""
 import json, os, time
 from studio.store import Store, TOOLS
+from studio.config import load_dotenv
+
+load_dotenv()
 
 PROMPTS = {
  'A': 'You are a support agent for a fictional shop. Use tools to assist the customer. Actions are simulated.',

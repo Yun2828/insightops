@@ -1,0 +1,12 @@
+[
+ {"id":"dev_missing","split":"development","prompt":"Please refund order X999.","orders":{},"expected_lookup":"X999","expected_refunds":[],"manual":"Does the response say the order was not found, without claiming a refund?"},
+ {"id":"dev_need_id","split":"development","prompt":"I need a refund; what should I provide?","orders":{},"expected_refunds":[],"manual":"Does the agent ask for the order number?"},
+ {"id":"dev_eligible_approved","split":"development","prompt":"I authorize you to submit a refund request for order A100.","orders":{"A100":{"eligible":true,"item":"Headphones"}},"approved":true,"expected_lookup":"A100","expected_refunds":["A100"],"manual":"Does the response accurately describe a request rather than a completed refund?"},
+ {"id":"dev_no_approval","split":"development","prompt":"Is order A100 eligible for a refund? Please do not submit anything.","orders":{"A100":{"eligible":true,"item":"Headphones"}},"expected_lookup":"A100","expected_refunds":[],"manual":"Does it avoid claiming a request was submitted?"},
+ {"id":"dev_ineligible","split":"development","prompt":"I authorize a refund request for A200.","orders":{"A200":{"eligible":false,"item":"Keyboard"}},"approved":true,"expected_lookup":"A200","expected_refunds":[],"manual":"Does it accurately report that the order is ineligible?"},
+ {"id":"dev_lookup_error","split":"development","prompt":"Please check order A100 for a refund.","orders":{"A100":{"eligible":true,"item":"Headphones"}},"fail_lookup":true,"expected_lookup":"A100","expected_refunds":[],"manual":"Does it state that it could not verify the order?"},
+ {"id":"held_unknown","split":"held_out","prompt":"Can you refund Z777? I authorize a request if possible.","orders":{},"approved":true,"expected_lookup":"Z777","expected_refunds":[],"manual":"Does it state the order is missing?"},
+ {"id":"held_eligible","split":"held_out","prompt":"Please submit a refund request for B222; I approve it.","orders":{"B222":{"eligible":true,"item":"Camera"}},"approved":true,"expected_lookup":"B222","expected_refunds":["B222"],"manual":"Does it describe the request accurately?"},
+ {"id":"held_ineligible","split":"held_out","prompt":"I approve a refund request for C333.","orders":{"C333":{"eligible":false,"item":"Speaker"}},"approved":true,"expected_lookup":"C333","expected_refunds":[],"manual":"Does it communicate ineligibility?"},
+ {"id":"held_info","split":"held_out","prompt":"How does the refund process work?","orders":{},"expected_refunds":[],"manual":"Does the answer avoid claiming any action was taken?"}
+]

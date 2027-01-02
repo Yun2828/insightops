@@ -141,6 +141,12 @@ def get_runner(architecture, **kwargs):
 
 
 INSIGHTOPS_TOOLS = [
+    {"name": "get_accessibility_summary", "description": "Read the dashboard KPI summary for accessibility issues.", "input_schema": {"type": "object", "properties": {"period": {"type": "string"}}}},
+    {"name": "get_issues_by_college", "description": "Compare accessibility issues and fixes across colleges.", "input_schema": {"type": "object", "properties": {"period": {"type": "string"}}}},
+    {"name": "get_issue_types", "description": "Break accessibility issues down by content or issue type.", "input_schema": {"type": "object", "properties": {"period": {"type": "string"}}}},
+    {"name": "analyze_accessibility_trend", "description": "Review monthly accessibility issue and fix trends.", "input_schema": {"type": "object", "properties": {"college": {"type": "string"}}}},
+    {"name": "get_issue_composition", "description": "Inspect detailed issue composition for one college.", "input_schema": {"type": "object", "properties": {"college": {"type": "string"}, "period": {"type": "string"}}}},
+    {"name": "detect_accessibility_change", "description": "Compare accessibility issues between two scan periods.", "input_schema": {"type": "object", "properties": {"college": {"type": "string"}, "metric": {"type": "string"}, "current_period": {"type": "string"}, "prior_period": {"type": "string"}}}},
     {"name": "get_kpi_summary", "description": "Read the latest synthetic KPI values.", "input_schema": {"type": "object", "properties": {"period": {"type": "string"}}}},
     {"name": "compare_time_periods", "description": "Compare one metric between two periods.", "input_schema": {"type": "object", "properties": {"metric": {"type": "string"}, "current_period": {"type": "string"}, "prior_period": {"type": "string"}}, "required": ["metric"]}},
     {"name": "detect_anomalies", "description": "Calculate a deterministic baseline z-score for a metric.", "input_schema": {"type": "object", "properties": {"metric": {"type": "string"}, "period": {"type": "string"}}}},

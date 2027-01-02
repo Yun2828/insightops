@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InsightOps AgentResult",
+  "type": "object",
+  "required": ["agent_id", "run_id", "architecture", "model", "execution_mode", "configuration_version", "input", "status", "report", "events", "tool_calls", "usage", "estimated_cost_usd"],
+  "properties": {
+    "agent_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "architecture": {"type": "string"},
+    "model": {"type": "string"},
+    "execution_mode": {"enum": ["mock", "offline", "live"]},
+    "configuration_version": {"type": "string"},
+    "input": {"type": "object"},
+    "status": {"type": "string"},
+    "report": {"type": ["object", "null"]},
+    "events": {"type": "array"},
+    "tool_calls": {"type": "array"},
+    "usage": {"type": "object"},
+    "estimated_cost_usd": {"type": ["number", "null"]},
+    "latency_seconds": {"type": "number"},
+    "error": {"type": ["string", "null"]},
+    "termination_reason": {"type": ["string", "null"]}
+  }
+}

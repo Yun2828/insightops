@@ -1,5 +1,5 @@
 """Local-only dashboard and JSON API; no account or public deployment."""
-import json
+import json, os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -15,10 +15,22 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path=urlparse(self.path).path
         if path=='/': return self.send(200,(ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
+        if path=='/executive': return self.send(200,(ROOT/'executive.html').read_bytes(),'text/html; charset=utf-8')
+        if path=='/studio': return self.send(200,(ROOT/'studio.html').read_bytes(),'text/html; charset=utf-8')
         if path=='/api/cases': return self.send(200,load_cases())
         if path=='/api/insightops/cases':
             from studio.insightops_eval import benchmark_cases
             return self.send(200, benchmark_cases())
+        if path=='/api/insightops/dashboard':
+            from studio.insightops import AnalyticsEngine
+            engine = AnalyticsEngine()
+            return self.send(200, {
+                'summary': engine.accessibility.get_dashboard_summary(),
+                'colleges': engine.accessibility.issues_by_college(),
+                'types': engine.accessibility.issue_types_across_colleges(),
+                'trend': engine.accessibility.trend(),
+                'composition': engine.accessibility.detailed_composition('CSM'),
+            })
         if path=='/api/reports':
             items=[]
             for f in list_reports()[:30]:
@@ -45,5 +57,6 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(400,{'error':f'{type(exc).__name__}: {exc}'})
 
 if __name__=='__main__':
-    print('Open http://127.0.0.1:8765 (local only). Press Control-C to stop.')
-    ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()
+    port = int(os.getenv('PORT', '8765'))
+    print(f'Open http://127.0.0.1:{port} (local only). Press Control-C to stop.')
+    ThreadingHTTPServer(('127.0.0.1',port),Handler).serve_forever()

@@ -4,6 +4,7 @@
 
 - Existing support-agent demo and regression suite: 7 tests pass.
 - InsightOps synthetic 24-month dataset and deterministic analytics.
+- Screenshot-informed synthetic accessibility dataset: five fictional colleges, twelve monthly scans, ten issue types, fixed issues, content totals, and evidence IDs.
 - V1 single-prompt and V2 explicit tool-loop interfaces with normalized results.
 - V3 Managed Agents adapter boundary that reports unavailable without credentials/SDK.
 - 30 benchmark scenarios, deterministic schema/evidence/tool checks, JSON reports.

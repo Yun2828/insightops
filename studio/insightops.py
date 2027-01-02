@@ -8,6 +8,7 @@ from datetime import date
 import json
 from pathlib import Path
 import statistics
+from .accessibility import AccessibilityEngine
 
 
 DATASET_VERSION = "insightops-synthetic-v1"
@@ -51,6 +52,7 @@ class AnalyticsEngine:
     def __init__(self, dataset=None):
         self.dataset = dataset or load_dataset()
         self.rows = self.dataset["rows"]
+        self.accessibility = AccessibilityEngine()
         self.allowed_tools = {
             "get_kpi_summary": self.get_kpi_summary,
             "compare_time_periods": self.compare_time_periods,
@@ -62,6 +64,8 @@ class AnalyticsEngine:
         }
 
     def call(self, name, args):
+        if name.startswith("get_accessibility_") or name.startswith("get_issue_") or name.startswith("analyze_accessibility_") or name.startswith("detect_accessibility_"):
+            return self.accessibility.call(name, args)
         if name not in self.allowed_tools:
             return {"error": "unknown or unauthorized tool", "tool": name}
         if not isinstance(args, dict):
@@ -121,12 +125,12 @@ def report_schema_valid(report):
 
 
 def default_report(engine):
-    kpi = engine.get_kpi_summary()
-    comparison = engine.compare_time_periods("participation_engineering")
+    summary = engine.accessibility.get_dashboard_summary()
+    comparison = engine.accessibility.detect_change("CSM")
     return {
-        "executive_summary": "Engineering participation is below its prior-year level while support demand remains elevated.",
-        "reporting_period": kpi["period"], "overall_status": "attention",
-        "findings": [{"id": "F-001", "title": "Engineering participation decline", "severity": "high", "observed_facts": [comparison], "evidence_ids": comparison["evidence_ids"], "potential_explanation": "Requires investigation; feedback suggests access friction.", "uncertainty": "The synthetic dataset does not establish causation.", "recommended_action": "Review advising capacity and access."}],
-        "recommended_actions": [{"action": "Review engineering advising capacity", "responsible_role": "Student support leadership", "timeframe": "30 days", "metrics_to_monitor": ["participation_engineering", "capacity_demand"]}],
-        "limitations": ["Synthetic data only", "Correlation is not evidence of causation"],
+        "executive_summary": "Accessibility issues remain concentrated across several colleges; CSM shows a month-over-month change that warrants review.",
+        "reporting_period": summary["period"], "overall_status": "attention",
+        "findings": [{"id": "F-001", "title": "Accessibility issue trend requires review", "severity": "high", "observed_facts": [summary, comparison], "evidence_ids": summary["evidence_ids"] + comparison["evidence_ids"], "potential_explanation": "The dashboard pattern may reflect scan volume or content changes; cause is not established.", "uncertainty": "Synthetic data does not establish why issue counts changed.", "recommended_action": "Review CSM issue composition and prioritize high-volume categories."}],
+        "recommended_actions": [{"action": "Review CSM accessibility issue composition", "responsible_role": "Digital accessibility leadership", "timeframe": "30 days", "metrics_to_monitor": ["total_accessibility_issues", "fixed_issues", "content_with_issues"]}],
+        "limitations": ["Synthetic data only", "Issue counts are mock aggregates", "Correlation is not evidence of causation"],
     }

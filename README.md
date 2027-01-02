@@ -8,7 +8,7 @@ A local educational prototype for evaluating a Claude-powered support agent usin
 2. Open Terminal and go to the unzipped project folder. If it is in Downloads:
 
 ```bash
-cd ~/Downloads/agent_eval_studio
+cd ~/Downloads/ai-agent-workspace
 python3 app.py
 ```
 
