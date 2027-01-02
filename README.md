@@ -30,7 +30,7 @@ to the evaluator through the versioned `agent-execution/v1` HTTP contract.
 ### Agent Evaluator
 
 ```bash
-cd /Users/yunwaddyoo/Downloads/ai-agent-workspace/repos/agent-evaluator
+cd repos/agent-evaluator
 python3 app.py
 ```
 
@@ -39,7 +39,7 @@ Open `http://127.0.0.1:8766`.
 ### Executive Intelligence Agent
 
 ```bash
-cd /Users/yunwaddyoo/Downloads/ai-agent-workspace/repos/ai-agents/executive-intelligence-agent
+cd repos/ai-agents/executive-intelligence-agent
 python3 app.py
 ```
 
@@ -48,7 +48,7 @@ Open `http://127.0.0.1:8765`.
 ### Refund Support Agent
 
 ```bash
-cd /Users/yunwaddyoo/Downloads/ai-agent-workspace/repos/ai-agents/refund-support-agent
+cd repos/ai-agents/refund-support-agent
 python3 app.py
 ```
 
@@ -69,14 +69,14 @@ Use three Terminal windows so all services remain available.
 In Terminal 1, start Executive Intelligence:
 
 ```bash
-cd /Users/yunwaddyoo/Downloads/ai-agent-workspace/repos/ai-agents/executive-intelligence-agent
+cd repos/ai-agents/executive-intelligence-agent
 python3 app.py
 ```
 
 In Terminal 2, start Refund Support:
 
 ```bash
-cd /Users/yunwaddyoo/Downloads/ai-agent-workspace/repos/ai-agents/refund-support-agent
+cd repos/ai-agents/refund-support-agent
 python3 app.py
 ```
 
@@ -92,7 +92,7 @@ curl http://127.0.0.1:8767/api/agent/metadata
 In Terminal 3:
 
 ```bash
-cd /Users/yunwaddyoo/Downloads/ai-agent-workspace/repos/agent-evaluator
+cd repos/agent-evaluator
 python3 app.py
 ```
 
@@ -173,7 +173,7 @@ cached executive briefing in mock mode by default.
 Refund Support can be tested from the command line:
 
 ```bash
-cd /Users/yunwaddyoo/Downloads/ai-agent-workspace/repos/ai-agents/refund-support-agent
+cd repos/ai-agents/refund-support-agent
 python3 run_eval.py --mode demo --split development --version B
 ```
 
@@ -203,13 +203,13 @@ Do not place API keys in source code or commit them to this repository.
 Run each project’s tests independently:
 
 ```bash
-cd /Users/yunwaddyoo/Downloads/ai-agent-workspace/repos/agent-evaluator
+cd repos/agent-evaluator
 python3 -m pytest -q
 
-cd /Users/yunwaddyoo/Downloads/ai-agent-workspace/repos/ai-agents/executive-intelligence-agent
+cd repos/ai-agents/executive-intelligence-agent
 python3 -m pytest -q
 
-cd /Users/yunwaddyoo/Downloads/ai-agent-workspace/repos/ai-agents/refund-support-agent
+cd repos/ai-agents/refund-support-agent
 python3 -m pytest -q
 ```
 
